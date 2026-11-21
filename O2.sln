@@ -12,6 +12,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ClientWeb", "ClientWeb\Clie
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Shared", "Shared\Shared.csproj", "{89C669D0-1100-44E0-AF87-090A5109AAF5}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ClientAsyncEnum", "ClientAsyncEnum\ClientAsyncEnum.csproj", "{4426029E-C146-4E9E-BECD-FFFE88047098}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -42,5 +44,9 @@ Global
 		{89C669D0-1100-44E0-AF87-090A5109AAF5}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{89C669D0-1100-44E0-AF87-090A5109AAF5}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{89C669D0-1100-44E0-AF87-090A5109AAF5}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4426029E-C146-4E9E-BECD-FFFE88047098}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4426029E-C146-4E9E-BECD-FFFE88047098}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4426029E-C146-4E9E-BECD-FFFE88047098}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4426029E-C146-4E9E-BECD-FFFE88047098}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

@@ -5,8 +5,8 @@ using Microsoft.Extensions.Logging;
 
 namespace Grains;
 
-public class UnitCalculatorGrain(ILogger<UnitCalculatorGrain> logger,
-                                 IClusterClient               client) : Grain, IUnitCalculator, IRemindable
+public class CalculatorGrain(ILogger<CalculatorGrain> logger,
+                             IClusterClient           client) : Grain, ICalculator, IRemindable
 {
     public async Task<double> Calculate(int value)
     {

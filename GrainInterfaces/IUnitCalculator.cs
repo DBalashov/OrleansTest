@@ -1,8 +1,6 @@
-﻿using Orleans.Placement;
+﻿namespace GrainInterfaces;
 
-namespace GrainInterfaces;
-
-public interface IUnitCalculator : IGrainWithIntegerKey
+public interface ICalculator : IGrainWithIntegerKey
 {
     Task<double> Calculate(int value);
     

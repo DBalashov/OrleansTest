@@ -1,4 +1,7 @@
 ﻿using System.Net;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Logging;
 using Orleans.Configuration;
 using Orleans.Runtime;
 using Serilog;
@@ -26,38 +29,37 @@ try
                                           .ConfigureEndpoints(IPAddress.Loopback,
                                                               siloPort: 11111    + portIncrement,
                                                               gatewayPort: 30000 + portIncrement);
-                                         
+
                                          c.Configure<GrainCollectionOptions>(o =>
                                                                              {
                                                                                  o.CollectionAge     = TimeSpan.FromSeconds(15);
                                                                                  o.CollectionQuantum = TimeSpan.FromSeconds(2);
                                                                              });
-                                         c.UseLocalhostClustering();
-                                         // c.UseRedisClustering(o =>
-                                         //                      {
-                                         //                          o.Database         = 0;
-                                         //                          o.ConnectionString = OrleansConfig.RedisUrl;
-                                         //                      })
-                                         //  .UseRedisReminderService(o =>
-                                         //                           {
-                                         //                               o.DatabaseNumber   = 0;
-                                         //                               o.ConnectionString = OrleansConfig.RedisUrl;
-                                         //                           })
-                                         //  .AddRedisGrainStorageAsDefault(o =>
-                                         //                                 {
-                                         //                                     o.DatabaseNumber   = 0;
-                                         //                                     o.ConnectionString = OrleansConfig.RedisUrl;
-                                         //                                 });
-                                         
+                                         // c.UseLocalhostClustering();
+
+                                         c.UseRedisClustering(OrleansConfig.RedisUrl)
+                                          .UseRedisReminderService(o => o.ConfigurationOptions = new()
+                                                                                                 {
+                                                                                                     EndPoints = {OrleansConfig.RedisHost},
+                                                                                                     Password  = OrleansConfig.RedisPassword
+                                                                                                 });
+                                         // c.AddReminders();
+
+                                         // .AddRedisGrainStorageAsDefault(o =>
+                                         //                                {
+                                         //                                    o.DatabaseNumber   = 0;
+                                         //                                    o.ConnectionString = OrleansConfig.RedisUrl;
+                                         //                                });
+
                                          c.AddIncomingGrainCallFilter<IncomingGrainFilter>();
                                      })
                          .Build();
-    
+
     host.StartAsync();
     var l = host.Services.GetRequiredService<ILogger<Program>>();
     l.LogInformation("\n\n Press Enter to terminate...\n\n");
     Console.ReadLine();
-    
+
     await host.StopAsync();
 }
 catch (Exception ex)
@@ -69,8 +71,8 @@ class IncomingGrainFilter(ILogger<IncomingGrainFilter> logger) : IIncomingGrainC
 {
     public async Task Invoke(IIncomingGrainCallContext ctx)
     {
-        var s1 = RequestContext.Get("aaa");
-        // logger.LogInformation($"Grain {ctx.Grain.GetType().Name} invoked method {ctx.InterfaceMethod.Name} with arguments {ctx.SourceId}");
+        // var s1 = RequestContext.Get("aaa");
+        logger.LogInformation($"Grain {ctx.Grain.GetType().Name} invoked method {ctx.InterfaceMethod.Name} with arguments {ctx.SourceId}");
         await ctx.Invoke();
     }
 }

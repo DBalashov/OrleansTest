@@ -8,6 +8,10 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <PackageReference Include="Microsoft.Orleans.Client" Version="10.1.0" />
+        <PackageReference Include="Microsoft.Orleans.Client" Version="10.4.2" />
+        <PackageReference Include="Serilog" Version="4.4.0" />
+        <PackageReference Include="Serilog.AspNetCore" Version="11.0.0" />
+        <PackageReference Include="Microsoft.Orleans.Client" Version="10.2.2" />
+        <PackageReference Include="Microsoft.Orleans.Clustering.Redis" Version="10.4.2" />
     </ItemGroup>
 </Project>
